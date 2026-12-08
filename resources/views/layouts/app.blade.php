@@ -1,76 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Student Management')</title>
 
-    <title>@yield('title', config('app.name'))</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f9fafb;
-            color: #1f2937;
-        }
-
-        nav {
-            background: #1f2937;
-            padding: 20px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #93c5fd;
-        }
-
-        .content {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            min-height: 300px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #e5e7eb;
-            color: #6b7280;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 </head>
+<body class="bg-light">
 
-<body>
-
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-    </nav>
-
-    <div class="content">
-        @yield('content')
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{{ route('students.index') }}">
+            Student Management System
+        </a>
+        <a class="btn btn-outline-light" href="{{ route('students.create') }}">
+            Add Student
+        </a>
     </div>
+</nav>
 
-    <footer>
-        &copy; {{ date('Y') }}
-        {{ config('app.name') }}.
-        All rights reserved.
-    </footer>
+<main class="container pb-5">
+
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <strong>Please fix these errors:</strong>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @yield('content')
+
+</main>
 
 </body>
 </html>

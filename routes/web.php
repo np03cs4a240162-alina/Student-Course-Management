@@ -2,15 +2,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\CourseController;
 
 Route::get('/', function () {
-    return view('home');
+    return redirect()->route('students.index');
 });
 
-Route::get('/about', function () {
-    return view('about');
-});
-
-Route::get('/contact', function () {
-    return view('contact');
-});
+Route::resource('students', StudentController::class);
+Route::resource('courses', CourseController::class);
