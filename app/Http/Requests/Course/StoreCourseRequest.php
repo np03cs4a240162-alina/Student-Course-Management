@@ -16,7 +16,7 @@ class StoreCourseRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',
-            'duration' => 'required|string|max:100',
+            'duration' => 'required|integer|min:1',
             'fee' => 'required|numeric|min:0',
             'difficulty' => 'required|in:Easy,Medium,Hard',
             'is_active' => 'sometimes|boolean',

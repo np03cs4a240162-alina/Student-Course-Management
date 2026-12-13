@@ -39,7 +39,7 @@
             </ul>
         </div>
     @endif
-
+    <x-navbar />
     @yield('content')
 
 </main>

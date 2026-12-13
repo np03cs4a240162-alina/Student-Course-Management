@@ -19,13 +19,15 @@ class CourseController extends Controller
 
     // POST: Create a new course
     public function store(StoreCourseRequest $request)
-    {
-        $course = Course::create($request->validated());
+{
+    $course = $request->user()->courses()->create(
+        $request->validated()
+    );
 
-        return (new CourseResource($course))
-            ->response()
-            ->setStatusCode(201);
-    }
+    return (new CourseResource($course))
+        ->response()
+        ->setStatusCode(201);
+}
 
     // GET: Display one course
     public function show(Course $course)

@@ -1,9 +1,13 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\StudentController;
-use Illuminate\Support\Facades\Route;
 
-Route::apiResource('students', StudentController::class);
+Route::name('api.')->middleware('auth:sanctum')->group(function () {
 
-Route::apiResource('courses', CourseController::class);
+    Route::apiResource('courses', CourseController::class);
+
+    Route::apiResource('students', StudentController::class);
+
+});
